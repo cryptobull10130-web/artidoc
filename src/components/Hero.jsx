@@ -64,15 +64,15 @@ export default function Hero() {
                 Demander une démo gratuite
               </a>
               <a
-                href="#how"
+                href="#tarifs"
                 className="inline-flex items-center justify-center bg-white/70 border border-primary/25 hover:border-primary text-primary font-semibold px-8 py-4 rounded-md transition-colors"
               >
-                Voir comment ça marche
+                Voir les tarifs
               </a>
             </div>
 
             <p className="text-sm text-slate-600">
-              Sans engagement · Démonstration en 30 min · Réponse sous 2 h ouvrées
+              À partir de 39 € HT/mois · Installation offerte · Sans engagement
             </p>
           </div>
 

@@ -4,7 +4,11 @@ import { ChevronDown } from 'lucide-react'
 const faqs = [
   {
     q: 'Combien ça coûte concrètement ?',
-    a: "Le Pack Artisan Automatisé™ coûte 1 500 € TTC, payés une seule fois, sans abonnement caché. Le système vous appartient. La maintenance est optionnelle, à 250 € par mois, si vous souhaitez que je gère les évolutions à votre place.",
+    a: "De 39 à 99 € HT par mois selon la formule, installation offerte et sans engagement : vous pouvez arrêter chaque mois. Le premier mois est offert aux 5 premiers artisans du secteur. Pour un besoin sur mesure, je vous propose un forfait sur devis.",
+  },
+  {
+    q: 'Que se passe-t-il si j’arrête ?',
+    a: "Vous gardez tout : vos demandes et vos devis restent dans votre propre Google Sheet, Gmail et Google Drive. Je désactive simplement les automatisations.",
   },
   {
     q: 'Faut-il être à l’aise avec l’informatique ?',

@@ -12,7 +12,7 @@ const steps = [
   {
     n: '03',
     title: 'Une heure de prise en main, puis vous l’utilisez',
-    description: 'Formation simple et support de 30 jours inclus. En cas de souci, j’interviens. Aucun jargon technique.',
+    description: 'Formation simple incluse. Le système est surveillé en continu : en cas de souci, j’interviens. Aucun jargon technique.',
   },
 ]
 

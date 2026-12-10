@@ -31,9 +31,9 @@ function HousePlan() {
 }
 
 const events = [
-  { Icon: FileCheck2, title: 'Devis n° D-2026-042 prêt', detail: 'généré en 4 min 32 s, en attente de votre validation' },
+  { Icon: FileCheck2, title: 'Devis n° D-2026-042 envoyé en PDF', detail: 'copie rangée dans votre Google Drive' },
   { Icon: Mail, title: 'Relance envoyée automatiquement', detail: 'à M. Dupont, il y a 12 s' },
-  { Icon: Clock, title: 'Cette semaine', detail: '14 h 38 min de paperasse en moins', strong: true },
+  { Icon: Clock, title: 'Nouvelle demande urgente', detail: 'fuite d’eau à Auxon, alerte envoyée', strong: true },
 ]
 
 export default function Hero() {

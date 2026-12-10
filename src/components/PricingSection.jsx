@@ -32,7 +32,7 @@ const plans = [
     features: [
       'Tout Pro',
       'Demande d’avis Google après chaque chantier',
-      'Point mensuel : chiffres du mois et réglages',
+      'Rapport mensuel par email : demandes, devis, taux de signature',
     ],
   },
 ]

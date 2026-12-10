@@ -3,8 +3,8 @@ import { Zap, Clock, Mail, TrendingUp } from 'lucide-react'
 const benefits = [
   {
     Icon: Zap,
-    title: 'Un devis en 5 minutes au lieu de 45',
-    description: 'La demande du client est analysée et un devis structuré est préparé. Vous le relisez, vous validez.',
+    title: 'Un devis professionnel en quelques minutes',
+    description: 'Vous indiquez les lignes et le montant : le devis est mis en page en PDF avec TVA, acompte et mentions légales, puis envoyé au client.',
   },
   {
     Icon: Clock,
@@ -14,7 +14,7 @@ const benefits = [
   {
     Icon: Mail,
     title: 'Des relances qui partent toutes seules',
-    description: 'Plus aucun devis oublié dans une boîte mail : les relances sont programmées et s’arrêtent dès que le client répond.',
+    description: 'Plus aucun devis oublié dans une boîte mail : les relances partent à 3 et 7 jours et s’arrêtent dès que vous indiquez que le client a répondu.',
   },
   {
     Icon: TrendingUp,

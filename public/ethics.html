@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Charte Éthique IA - ArtiDoc Pro</title>
-  <meta name="description" content="Notre engagement éthique pour une IA responsable, transparente et sécurisée" />
+  <title>Charte d'engagement - ArtiDoc Pro</title>
+  <meta name="description" content="Les engagements d'ArtiDoc Pro envers les artisans du BTP et leurs clients : transparence, contrôle par l'artisan, données protégées en Europe." />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -256,248 +256,86 @@
 </head>
 <body>
   <header>
-    <h1>🤖 Charte Éthique IA</h1>
-    <p>Notre engagement envers une IA responsable, transparente et sécurisée</p>
+    <h1>Charte d'engagement</h1>
+    <p>Ce que fait ArtiDoc Pro, ce qu'il ne fait pas, et comment vos données sont traitées</p>
   </header>
 
   <div class="container">
     <a href="/" class="back-link">← Retour à la page d'accueil</a>
 
     <div class="content">
-      <h2>📋 Préambule</h2>
-
+      <h2>Préambule</h2>
       <p>
-        ArtiDoc Pro s'engage à déployer l'IA de manière <strong>responsable, transparente et sécurisée</strong>.
-        Cette charte encadre l'usage de l'intelligence artificielle dans nos workflows d'automatisation
-        (génération devis, contrats, emails) afin de protéger nos clients artisans et leurs données.
+        ArtiDoc Pro installe chez les artisans du BTP des automatisations simples : réception des demandes de devis,
+        accusés de réception, alertes, envoi et relance des devis, demandes d'avis Google et rapport mensuel.
+        Cette charte décrit nos engagements envers les artisans qui nous font confiance et envers leurs propres clients.
       </p>
-
-      <p>
-        Elle s'applique à <strong>l'équipe</strong> (Arnaud Turquin, ArtiDoc Pro), à nos <strong>partenaires techniques</strong>
-        (OpenAI, N8N, Genspark) et à tous les tiers impliqués. Notre engagement s'inscrit dans le cadre du
-        <strong>RGPD</strong> (conformité données), de l'<strong>AI Act français</strong> (transparence IA) et
-        des standards d'éthique IA reconnus internationalement.
-      </p>
-
-      <p>
-        Cette charte sera révisée <strong>annuellement</strong> ou en cas de changement significatif dans nos pratiques IA.
-      </p>
-    </div>
-
-    <div class="content">
-      <h2>🎯 5 Principes Éthiques</h2>
-
-      <div class="principle">
-        <h4>1️⃣ TRANSPARENCE — L'utilisateur sait toujours que l'IA intervient</h4>
-        <p>
-          Nous informons clairement nos clients que l'IA (OpenAI GPT-4o-mini) assiste dans la génération
-          de contenu (devis, contrats, emails). Chaque document généré automatiquement porte une mention explicite.
-        </p>
-        <p><strong>✅ En pratique :</strong></p>
-        <ul>
-          <li>Mention sur le dashboard : "📋 Devis généré par IA — Validé manuellement"</li>
-          <li>Footer des emails : "Email rédigé avec assistance IA pour gagner du temps"</li>
-          <li>Contrats : watermark "Contrat assisté par IA, validé légalement"</li>
-          <li>Landing page + Politique de Confidentialité : déclaration transparente</li>
-        </ul>
-        <p><strong>⛔ Limite :</strong> L'IA ne doit jamais envoyer sans validation humaine.</p>
-      </div>
-
-      <div class="principle">
-        <h4>2️⃣ PROTECTION DES DONNÉES — Respect strict du RGPD et minimisation</h4>
-        <p>
-          Nous collectons le <strong>minimum de données</strong> nécessaire (nom, email, téléphone, secteur, détails projet).
-          Les données sont traitées selon le RGPD : consentement, droit d'accès, droit à l'oubli, conservation limitée à 24 mois.
-          Les données envoyées à OpenAI ne sont <strong>jamais conservées</strong> (API mode, pas d'entraînement modèle).
-        </p>
-        <p><strong>✅ En pratique :</strong></p>
-        <ul>
-          <li>Google Sheets : accès restreint, suppression auto après 24 mois</li>
-          <li>OpenAI API : données en transit &lt; 2 secondes, pas de stockage</li>
-          <li>Gmail/Vercel : HTTPS, chiffrement en transit, DPA signés</li>
-          <li>Droit d'accès/suppression : email à c.iaboss41@gmail.com, réponse &lt; 30 jours</li>
-        </ul>
-        <p><strong>⛔ Limite :</strong> Jamais de vente ou cession de données à des tiers.</p>
-      </div>
-
-      <div class="principle">
-        <h4>3️⃣ EXACTITUDE & FIABILITÉ — Vérification régulière et correction des erreurs</h4>
-        <p>
-          Nous reconnaissons que l'IA peut "halluciner" : générer du texte plausible mais factuellement faux.
-          Chaque devis/contrat généré est <strong>obligatoirement révisé</strong> par Arnaud avant envoi au prospect.
-          Les erreurs détectées sont corrigées et documentées pour améliorer les prompts.
-        </p>
-        <p><strong>✅ En pratique :</strong></p>
-        <ul>
-          <li>Workflow : Formulaire → IA → <strong>Révision Arnaud (30 min)</strong> → Envoi</li>
-          <li>Vérifications critiques : montants, SIRET, coordonnées bancaires, clauses légales</li>
-          <li>Log des corrections pour amélioration continue</li>
-          <li>Tests de robustesse tous les 3 mois (5 clients fictifs variés)</li>
-        </ul>
-        <p><strong>⛔ Limite :</strong> L'IA n'a jamais d'autonomie complète.</p>
-      </div>
-
-      <div class="principle">
-        <h4>4️⃣ NON-DISCRIMINATION — L'IA ne discrimine pas</h4>
-        <p>
-          L'IA ne doit pas générer de contenu discriminatoire ou biaisé (genre, secteur, région, taille entreprise).
-          Les prix, délais, termes doivent être <strong>identiques</strong> quel que soit le profil du prospect.
-        </p>
-        <p><strong>✅ En pratique :</strong></p>
-        <ul>
-          <li>Test mensuel : 10 devis avec profils variés (femmes/hommes, secteurs mélangés, régions différentes)</li>
-          <li>Comparaison : montants, tonalité, longueur des contrats doivent être identiques</li>
-          <li>Exemple test : "Électricien homme Marseille" vs "Électricienne femme Marseille" → devis identiques</li>
-          <li>Audit trimestriel : feuille "Audit non-discrimination IA" mise à jour</li>
-        </ul>
-        <p><strong>⛔ Limite :</strong> Pause immédiate si biais sérieux détecté.</p>
-      </div>
-
-      <div class="principle">
-        <h4>5️⃣ CONTRÔLE HUMAIN — L'humain garde la main, l'IA assiste</h4>
-        <p>
-          L'IA est un <strong>outil d'assistance</strong>, jamais un remplacement. Arnaud conserve le contrôle
-          final sur chaque décision. Les workflows offrent toujours une <strong>étape de révision manuelle</strong>
-          avant action. L'IA peut être débranchée instantanément en cas de dysfonctionnement.
-        </p>
-        <p><strong>✅ En pratique :</strong></p>
-        <ul>
-          <li>Dashboard : bouton "Valider et envoyer" obligatoire (pas d'auto-envoi)</li>
-          <li>Audit trail : log de chaque action (génération → révision → envoi) traçable</li>
-          <li>Rollback : possibilité de "régénérer" ou "éditer manuellement"</li>
-          <li>Circuit-breaker : désactivation IA en 1 clic si dysfonctionnement</li>
-          <li>Formation artisan : guide "Comment éditer vos devis IA"</li>
-        </ul>
-        <p><strong>⛔ Limite :</strong> Jamais d'action automatique sans approbation explicite.</p>
+      <div class="highlight">
+        <strong>Pas d'intelligence artificielle.</strong> Nos automatisations reposent sur des règles fixes,
+        décidées avec l'artisan (mots-clés d'urgence, délais de relance, modèles d'emails). Aucune donnée n'est
+        transmise à un service d'intelligence artificielle.
       </div>
     </div>
 
     <div class="content">
-      <h2>📊 Suivi & Audit</h2>
+      <h2>5 engagements</h2>
 
-      <h3>Métriques de conformité (suivi mensuel)</h3>
-
-      <table class="metric-table">
-        <thead>
-          <tr>
-            <th>Métrique</th>
-            <th>Cible</th>
-            <th>Fréquence</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>% devis révisés</strong></td>
-            <td>100%</td>
-            <td>Mensuel</td>
-          </tr>
-          <tr>
-            <td><strong>Temps révision moyen</strong></td>
-            <td>&lt; 30 min</td>
-            <td>Mensuel</td>
-          </tr>
-          <tr>
-            <td><strong>Erreurs détectées/corrigées</strong></td>
-            <td>Log actualisé</td>
-            <td>Continu</td>
-          </tr>
-          <tr>
-            <td><strong>Tests non-discrimination</strong></td>
-            <td>10 cas/mois</td>
-            <td>Mensuel</td>
-          </tr>
-          <tr>
-            <td><strong>Satisfaction client</strong></td>
-            <td>&gt; 90%</td>
-            <td>Trimestriel</td>
-          </tr>
-          <tr>
-            <td><strong>Incidents éthiques</strong></td>
-            <td>0</td>
-            <td>Continu</td>
-          </tr>
-          <tr>
-            <td><strong>Demandes RGPD</strong></td>
-            <td>Réponse &lt; 30j</td>
-            <td>Au cas par cas</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>Procédure en cas d'incident éthique</h3>
-
-      <div class="procedure-steps">
-        <code>Incident détecté</code> (biais, erreur grave, fuite données)<br>
-        ↓<br>
-        <code>Pause immédiate</code> de la fonction concernée<br>
-        ↓<br>
-        <code>Investigation</code> (30min - 2h selon gravité)<br>
-        ↓<br>
-        <code>Correction</code> (code, prompt, données)<br>
-        ↓<br>
-        <code>Test de régression</code> (5+ cas test)<br>
-        ↓<br>
-        <code>Redéploiement</code> sécurisé<br>
-        ↓<br>
-        <code>Communication client</code> si nécessaire<br>
-        ↓<br>
-        <code>Documentation</code> dans le log "Incidents éthiques"
+      <div class="principle">
+        <h4>1. L'artisan garde la main</h4>
+        <p>
+          Aucun devis ne part sans que l'artisan ait saisi ses lignes et son montant, puis validé l'envoi.
+          Les relances s'arrêtent dès qu'il indique que le client a répondu, accepté ou refusé.
+        </p>
       </div>
 
-      <p>
-        <strong>Escalade :</strong> Tout incident impliquant des données personnelles → notification RGPD.
-        Tout biais systématique → étude d'impact immédiate.
-      </p>
-    </div>
-
-    <div class="content">
-      <div class="engagement-box">
-        <h2 style="color: white; border-bottom-color: rgba(255,255,255,0.3); margin-top: 0;">✍️ Engagement</h2>
-
+      <div class="principle">
+        <h4>2. Transparence envers les clients de l'artisan</h4>
         <p>
-          Je m'engage personnellement à respecter cette charte dans le développement et le déploiement d'ArtiDoc Pro.
+          Chaque email automatique est envoyé depuis l'adresse de l'artisan, à son nom. Il indique comment
+          ne plus être recontacté : un lien en bas de chaque message suffit, sans justification.
         </p>
+      </div>
 
-        <div class="signature">
-          <strong>Arnaud Turquin</strong><br>
-          Fondateur, ArtiDoc Pro<br>
-          ✉️ c.iaboss41@gmail.com<br>
-          📞 07 60 21 76 69
-        </div>
+      <div class="principle">
+        <h4>3. Des données protégées et hébergées en Europe</h4>
+        <p>
+          Les demandes et devis restent dans le Google Sheet, le Gmail et le Google Drive de l'artisan.
+          Le moteur d'automatisation (n8n Cloud) est hébergé à Francfort, en Allemagne. Les données ne sont ni
+          revendues ni utilisées à d'autres fins. Chaque artisan signe un contrat de sous-traitance (RGPD, article 28).
+        </p>
+      </div>
 
-        <p style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1rem;">
-          <strong>Date d'application :</strong> 2026-05-04<br>
-          <strong>Prochaine revue :</strong> 2027-05-04 (annuelle) ou immédiatement en cas d'incident
+      <div class="principle">
+        <h4>4. Un système surveillé</h4>
+        <p>
+          Si une automatisation tombe en panne, une alerte est envoyée immédiatement et l'intervention est faite
+          dans la journée ouvrée. Les filtres anti-spam et anti-doublon évitent d'envoyer deux fois le même message.
+        </p>
+      </div>
+
+      <div class="principle">
+        <h4>5. Vous restez libre</h4>
+        <p>
+          L'abonnement est sans engagement. En cas d'arrêt, l'artisan garde toutes ses données dans ses propres
+          outils Google : nous désactivons simplement les automatisations.
         </p>
       </div>
     </div>
 
     <div class="content">
-      <h2>📚 Ressources & Contact</h2>
-
+      <h2>Contact</h2>
       <p>
-        Pour toute question concernant cette charte éthique ou pour signaler une préoccupation :
-      </p>
-
-      <div class="button-group">
-        <a href="mailto:c.iaboss41@gmail.com?subject=Charte%20Éthique%20IA%20-%20Question" class="button primary">
-          ✉️ Nous contacter
-        </a>
-      </div>
-
-      <p style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
-        <strong>Documents connexes :</strong><br>
-        • <a href="/privacy" target="_blank">Politique de Confidentialité</a><br>
-        • <a href="/privacy" target="_blank">Mentions Légales</a><br>
-        • <a href="https://github.com/cryptobull10130-web/artidoc" target="_blank">Code source (GitHub)</a>
+        Une question ou une réclamation sur cette charte ou sur vos données :<br>
+        <strong>Arnaud Turquin EI</strong> (ArtiDoc Pro) — 07 60 21 76 69 — <a href="mailto:c.iaboss41@gmail.com">c.iaboss41@gmail.com</a><br>
+        Voir aussi la <a href="/privacy">Politique de confidentialité et mentions légales</a>.
       </p>
     </div>
   </div>
 
   <footer>
-    <p><strong>ArtiDoc Pro</strong> — Automatisation IA responsable pour artisans BTP</p>
-    <p>📞 07 60 21 76 69 | ✉️ c.iaboss41@gmail.com</p>
-    <p>© 2026 Tous droits réservés | <a href="/ethics">Charte Éthique</a> | <a href="/privacy">Politique de Confidentialité</a></p>
+    <p><strong>ArtiDoc Pro</strong> — Automatisation de l'administratif des artisans du BTP</p>
+    <p>07 60 21 76 69 | c.iaboss41@gmail.com</p>
+    <p>© 2026 Arnaud Turquin EI | <a href="/ethics">Charte d'engagement</a> | <a href="/privacy">Politique de confidentialité</a></p>
   </footer>
 </body>
 </html>

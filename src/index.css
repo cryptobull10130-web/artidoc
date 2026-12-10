@@ -7,10 +7,10 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply font-body text-slate-900 antialiased;
+    @apply font-body text-slate-800 antialiased bg-paper;
   }
   h1, h2, h3, h4 {
-    @apply font-heading;
+    @apply font-heading tracking-tight;
   }
 }
 
@@ -18,21 +18,53 @@
   .container-page {
     @apply max-w-6xl mx-auto px-6;
   }
+  .eyebrow {
+    @apply text-accent font-semibold text-xs uppercase tracking-[0.18em];
+  }
 }
 
-/* Animations au scroll */
+/* Apparition au défilement */
 .fade-in-up {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(16px);
   transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
-
 .fade-in-up.visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Honeypot - invisible aux humains, présent dans le DOM */
+/* Fond animé du haut de page : quadrillage qui glisse */
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgba(15, 41, 66, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 41, 66, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+  animation: grid-slide 24s linear infinite;
+}
+@keyframes grid-slide {
+  to { background-position: 32px 32px; }
+}
+
+/* Plan de maison qui se dessine (9 s) */
+.plan-draw path,
+.plan-draw rect,
+.plan-draw line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: plan-draw 9s ease-in-out forwards;
+}
+@keyframes plan-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blueprint-grid { animation: none; }
+  .plan-draw path, .plan-draw rect, .plan-draw line { animation: none; stroke-dashoffset: 0; }
+  .fade-in-up { opacity: 1; transform: none; transition: none; }
+}
+
+/* Champ piège anti-robot : invisible pour les humains */
 .honeypot {
   position: absolute;
   left: -9999px;
@@ -41,7 +73,6 @@
   overflow: hidden;
 }
 
-/* Spinner */
 @keyframes spin {
   to { transform: rotate(360deg); }
 }

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { CheckCircle2, Loader2 } from 'lucide-react'
 
-const WEBHOOK_URL = 'https://n8n-formation.isao.io/webhook/artidoc-lead'
+const WEBHOOK_URL = 'https://ciaboss.app.n8n.cloud/webhook/artidoc-lead'
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 export default function ContactForm() {
@@ -38,13 +38,13 @@ export default function ContactForm() {
     if (!formData.nom.trim()) newErrors.nom = 'Nom requis'
     if (!formData.email.trim()) newErrors.email = 'Email requis'
     else if (!EMAIL_REGEX.test(formData.email.trim())) newErrors.email = 'Email invalide'
-    if (!formData.secteur) newErrors.secteur = 'Choisis ton métier'
+    if (!formData.secteur) newErrors.secteur = 'Choisissez votre métier'
     if (formData.code_postal && !/^[0-9]{5}$/.test(formData.code_postal.trim())) {
       newErrors.code_postal = '5 chiffres requis'
     }
     if (!formData.message.trim()) newErrors.message = 'Message requis'
     else if (formData.message.trim().length < 10) newErrors.message = 'Au moins 10 caractères'
-    if (!formData.acceptedTerms) newErrors.acceptedTerms = 'Vous devez accepter la politique de confidentialité'
+    if (!formData.acceptedTerms) newErrors.acceptedTerms = 'Merci de confirmer avoir lu la politique de confidentialité'
     return newErrors
   }
 
@@ -75,38 +75,38 @@ export default function ContactForm() {
       console.error('Form submission error:', err)
       setStatus('error')
       setErrorMessage(
-        'Oups, une erreur est survenue. Réessaie ou contacte-nous directement à c.iaboss41@gmail.com'
+        'Une erreur est survenue. Réessayez, ou écrivez-moi directement à c.iaboss41@gmail.com'
       )
     }
   }
 
   if (status === 'success') {
     return (
-      <section id="contact" className="bg-slate-50 py-16 md:py-24">
+      <section id="contact" className="bg-white py-16 md:py-24 border-b border-line">
         <div className="container-page max-w-2xl">
-          <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12 text-center">
-            <CheckCircle2 className="w-16 h-16 text-green-500 mx-auto mb-6" />
+          <div className="bg-paper border border-line rounded-lg p-8 md:p-12 text-center">
+            <CheckCircle2 className="w-16 h-16 text-accent mx-auto mb-6" />
             <h2 className="text-3xl font-bold text-primary mb-4">
-              Demande envoyée. Tu vas avoir des nouvelles vite. 🚀
+              Demande bien reçue.
             </h2>
             <p className="text-slate-600 leading-relaxed mb-4">
-              Ton message est entre les mains d'Arnaud. Tu vas recevoir un email de confirmation
-              dans les 2 minutes, et un appel sous 2h ouvrées (lundi-vendredi, 8h-19h).
+              Votre message est entre les mains d’Arnaud. Vous allez recevoir un email de confirmation
+              dans les 2 minutes, et un appel sous 2 h ouvrées (du lundi au vendredi, 8 h – 19 h).
             </p>
             <p className="text-slate-600 leading-relaxed mb-6">
-              En attendant, tu peux suivre ArtiDoc Pro sur LinkedIn pour voir les coulisses des
-              automatisations qu'on déploie chez d'autres artisans.
+              En attendant, vous pouvez suivre ArtiDoc Pro sur LinkedIn pour découvrir les
+              automatisations déployées chez d’autres artisans.
             </p>
             <a
               href="https://linkedin.com/in/arnaud-turquin"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block bg-primary hover:bg-primary-alt text-white font-semibold px-6 py-3 rounded-lg transition-colors mb-4"
+              className="inline-block bg-primary hover:bg-primary-alt text-white font-semibold px-6 py-3 rounded-md transition-colors mb-4"
             >
               Suivre sur LinkedIn
             </a>
             <p className="text-sm text-slate-500">
-              Pas reçu d'email dans 5 minutes ? Vérifie tes spams ou écris à c.iaboss41@gmail.com
+              Pas d’email après 5 minutes ? Vérifiez vos courriers indésirables ou écrivez à c.iaboss41@gmail.com
             </p>
           </div>
         </div>
@@ -115,30 +115,31 @@ export default function ContactForm() {
   }
 
   return (
-    <section id="contact" className="bg-slate-50 py-16 md:py-24">
+    <section id="contact" className="bg-white py-16 md:py-24 border-b border-line">
       <div className="container-page max-w-2xl">
-        <div className="text-center mb-10 fade-in-up">
+        <div className="mb-10 fade-in-up">
+          <p className="eyebrow mb-3">Contact</p>
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
-            Prêt à récupérer tes 15h par semaine ?
+            Prêt à récupérer vos 15 heures par semaine ?
           </h2>
           <p className="text-lg text-slate-600">
-            Remplis ce formulaire, on te rappelle sous 2h ouvrées (lundi-vendredi 8h-19h). Aucun
+            Remplissez ce formulaire : je vous rappelle sous 2 h ouvrées (du lundi au vendredi, 8 h – 19 h). Sans
             engagement, juste un échange concret.
           </p>
         </div>
 
         {/* Info RGPD */}
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6 text-sm text-slate-700 fade-in-up">
+        <div className="border-l-2 border-accent bg-paper px-4 py-3 mb-6 text-sm text-slate-700 fade-in-up">
           <p className="text-xs">
-            🔒 Vos données seront traitées par une IA (OpenAI), stockées 24 mois. Lire la
-            <a href="/privacy.html" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline font-semibold"> Politique de Confidentialité complète</a>.
+            Vos données servent uniquement à traiter votre demande et sont conservées 24 mois. Lire la
+            <a href="/privacy.html" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline font-semibold"> Politique de Confidentialité complète</a>.
           </p>
         </div>
 
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="bg-white rounded-2xl shadow-xl p-6 md:p-10 fade-in-up"
+          className="bg-paper border border-line rounded-lg p-6 md:p-10 fade-in-up"
         >
           {/* Honeypot - invisible */}
           <input
@@ -201,18 +202,18 @@ export default function ContactForm() {
 
           <div className="mb-4">
             <label className="block text-sm font-semibold text-slate-700 mb-2">
-              Ton métier <span className="text-red-500">*</span>
+              Votre métier <span className="text-red-500">*</span>
             </label>
             <select
               name="secteur"
               value={formData.secteur}
               onChange={handleChange}
-              className={`w-full px-4 py-3 border rounded-lg text-base focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition ${
+              className={`w-full px-4 py-3 border rounded-md text-base bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition ${
                 errors.secteur ? 'border-red-500' : 'border-slate-300'
               }`}
               required
             >
-              <option value="">Choisis ton métier…</option>
+              <option value="">Choisissez votre métier…</option>
               <option value="plombier">Plombier</option>
               <option value="electricien">Électricien</option>
               <option value="macon">Maçon</option>
@@ -251,7 +252,7 @@ export default function ContactForm() {
 
           <div className="mb-6">
             <label className="block text-sm font-semibold text-slate-700 mb-2">
-              Décris ton besoin en 2-3 phrases <span className="text-red-500">*</span>
+              Décrivez votre besoin en 2 ou 3 phrases <span className="text-red-500">*</span>
             </label>
             <textarea
               name="message"
@@ -260,7 +261,7 @@ export default function ContactForm() {
               minLength={10}
               maxLength={2000}
               rows={5}
-              className={`w-full px-4 py-3 border rounded-lg text-base focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition ${
+              className={`w-full px-4 py-3 border rounded-md text-base bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition ${
                 errors.message ? 'border-red-500' : 'border-slate-300'
               }`}
               required
@@ -282,16 +283,16 @@ export default function ContactForm() {
                 required
               />
               <span className="text-sm text-slate-700">
-                J'accepte la{' '}
+                J’ai lu la{' '}
                 <a
                   href="/privacy.html"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 hover:underline font-semibold"
+                  className="text-accent hover:underline font-semibold"
                 >
                   Politique de Confidentialité
                 </a>
-                {' '}et j'accepte que mes données soient traitées par une IA (OpenAI)
+                {' '}et j’accepte d’être recontacté au sujet de ma demande
               </span>
             </label>
             {errors.acceptedTerms && (
@@ -302,7 +303,7 @@ export default function ContactForm() {
           <button
             type="submit"
             disabled={status === 'submitting'}
-            className="w-full bg-accent hover:bg-accent-hover disabled:bg-slate-400 disabled:cursor-not-allowed text-white font-semibold py-4 rounded-lg transition-colors flex items-center justify-center gap-2"
+            className="w-full bg-accent hover:bg-accent-hover disabled:bg-slate-400 disabled:cursor-not-allowed text-white font-semibold py-4 rounded-md transition-colors flex items-center justify-center gap-2"
           >
             {status === 'submitting' ? (
               <>
@@ -310,7 +311,7 @@ export default function ContactForm() {
                 Envoi en cours…
               </>
             ) : (
-              <>Envoyer ma demande →</>
+              <>Envoyer ma demande</>
             )}
           </button>
 
@@ -319,7 +320,7 @@ export default function ContactForm() {
           )}
 
           <p className="text-center text-sm text-slate-500 mt-4">
-            🔒 Tes données restent privées. Aucun spam, jamais.
+            Vos données restent privées. Aucune prospection non sollicitée.
           </p>
         </form>
       </div>
@@ -339,7 +340,7 @@ function Field({ label, name, type = 'text', value, onChange, error, required, c
         type={type}
         value={value}
         onChange={onChange}
-        className={`w-full px-4 py-3 border rounded-lg text-base focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition ${
+        className={`w-full px-4 py-3 border rounded-md text-base bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition ${
           error ? 'border-red-500' : 'border-slate-300'
         }`}
         {...rest}

@@ -1,98 +1,98 @@
-import { CheckCircle2, Mail, Clock } from 'lucide-react'
-import Antigravity from './Antigravity'
+import { FileCheck2, Mail, Clock } from 'lucide-react'
+
+// Plan de maison dessiné au trait (vue de dessus) : murs, cloisons, portes, fenêtres
+function HousePlan() {
+  const p = { pathLength: 1, fill: 'none', stroke: '#0F2942', strokeLinecap: 'round', strokeLinejoin: 'round' }
+  return (
+    <svg
+      className="plan-draw absolute right-[-6%] top-1/2 -translate-y-1/2 w-[760px] max-w-none opacity-20 hidden md:block"
+      viewBox="0 0 600 420"
+      aria-hidden="true"
+    >
+      {/* Murs extérieurs */}
+      <rect x="20" y="20" width="560" height="380" strokeWidth="6" {...p} />
+      {/* Cloisons */}
+      <path d="M260 20 V180 M260 230 V400" strokeWidth="4" {...p} />
+      <path d="M20 210 H180 M220 210 H260" strokeWidth="4" {...p} />
+      <path d="M400 20 V140 M400 190 V260 H580" strokeWidth="4" {...p} />
+      {/* Portes (arcs d'ouverture) */}
+      <path d="M180 210 A40 40 0 0 1 220 250" strokeWidth="2" {...p} />
+      <path d="M260 180 A50 50 0 0 0 310 230" strokeWidth="2" {...p} />
+      <path d="M400 140 A50 50 0 0 1 450 190" strokeWidth="2" {...p} />
+      {/* Fenêtres */}
+      <path d="M80 20 H160 M80 26 H160 M440 400 H530 M440 394 H530 M580 300 V370 M574 300 V370" strokeWidth="2" {...p} />
+      {/* Cuisine / salle d'eau */}
+      <rect x="290" y="300" width="90" height="70" strokeWidth="2" {...p} />
+      <rect x="440" y="50" width="110" height="60" rx="18" strokeWidth="2" {...p} />
+      {/* Cotes */}
+      <path d="M20 412 H580 M20 406 V418 M580 406 V418" strokeWidth="1.5" {...p} />
+    </svg>
+  )
+}
+
+const events = [
+  { Icon: FileCheck2, title: 'Devis n° D-2026-042 prêt', detail: 'généré en 4 min 32 s, en attente de votre validation' },
+  { Icon: Mail, title: 'Relance envoyée automatiquement', detail: 'à M. Dupont, il y a 12 s' },
+  { Icon: Clock, title: 'Cette semaine', detail: '14 h 38 min de paperasse en moins', strong: true },
+]
 
 export default function Hero() {
   return (
-    <section className="relative bg-gradient-to-br from-primary to-primary-alt text-white overflow-hidden">
-      {/* Antigravity background animation */}
-      <div className="absolute inset-0 z-0 opacity-60 pointer-events-none">
-        <Antigravity
-          width={typeof window !== 'undefined' ? window.innerWidth : 1920}
-          height={typeof window !== 'undefined' ? window.innerHeight : 900}
-          count={500}
-          magnetRadius={25}
-          ringRadius={20}
-          waveSpeed={1.2}
-          waveAmplitude={1.2}
-          particleSize={3}
-          lerpSpeed={0.15}
-          color="#ff8c42"
-          autoAnimate={true}
-          particleVariance={1.5}
-          rotationSpeed={0.2}
-          depthFactor={0.8}
-          pulseSpeed={2.5}
-          fieldStrength={7}
-        />
-      </div>
-      <div className="container-page py-16 md:py-24 lg:py-32 relative z-10">
+    <section className="relative bg-paper text-primary overflow-hidden border-b border-line">
+      {/* Fond animé : quadrillage qui glisse + plan de maison qui se dessine */}
+      <div className="absolute inset-0 blueprint-grid pointer-events-none" aria-hidden="true" />
+      <HousePlan />
+
+      <div className="container-page py-16 md:py-24 lg:py-28 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Texte */}
           <div>
-            <p className="text-orange-300 font-semibold text-sm uppercase tracking-wider mb-4">
-              Automatisation IA pour artisans BTP
-            </p>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
-              Arrête de perdre 15h/semaine
+            <p className="eyebrow mb-5">Artisans du BTP · entre Troyes et Auxerre</p>
+            <h1 className="text-4xl md:text-5xl lg:text-[3.6rem] font-extrabold leading-[1.05] mb-6">
+              Récupérez 15 heures par semaine
               <br />
-              <span className="text-orange-400">en paperasse.</span>
+              <span className="text-accent">sur votre administratif.</span>
             </h1>
-            <p className="text-lg md:text-xl text-slate-200 leading-relaxed mb-8">
-              Devis, relances, gestion client — tout automatisé. Tu valides, l'IA envoie.
+            <p className="text-lg md:text-xl text-slate-700 leading-relaxed mb-8 max-w-xl">
+              Devis, relances, suivi des clients : tout est automatisé. Vous validez, le système envoie.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-6">
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center bg-accent hover:bg-accent-hover text-white font-semibold px-8 py-4 rounded-lg transition-colors shadow-lg"
+                className="inline-flex items-center justify-center bg-accent hover:bg-accent-hover text-white font-semibold px-8 py-4 rounded-md transition-colors"
               >
                 Demander une démo gratuite
               </a>
               <a
                 href="#how"
-                className="inline-flex items-center justify-center bg-transparent border-2 border-white/30 hover:bg-white/10 text-white font-semibold px-8 py-4 rounded-lg transition-colors"
+                className="inline-flex items-center justify-center bg-white/70 border border-primary/25 hover:border-primary text-primary font-semibold px-8 py-4 rounded-md transition-colors"
               >
                 Voir comment ça marche
               </a>
             </div>
 
-            <p className="text-sm text-slate-300">
-              ✅ Pas de carte bancaire &nbsp;•&nbsp; ✅ Démo en 30 min &nbsp;•&nbsp; ✅ Réponse sous 2h
+            <p className="text-sm text-slate-600">
+              Sans engagement · Démonstration en 30 min · Réponse sous 2 h ouvrées
             </p>
           </div>
 
-          {/* Mockup illustratif */}
+          {/* Aperçu de ce que fait le système */}
           <div className="hidden lg:block">
-            <div className="relative">
-              <div className="bg-white rounded-2xl shadow-2xl p-6 transform rotate-1">
-                <div className="flex items-center gap-3 mb-4 pb-4 border-b border-slate-100">
-                  <div className="bg-green-100 p-2 rounded-lg">
-                    <CheckCircle2 className="w-5 h-5 text-green-600" />
+            <div className="bg-white border border-line rounded-lg shadow-[0_12px_40px_-12px_rgba(15,41,66,0.25)] p-6">
+              {events.map(({ Icon, title, detail, strong }, i) => (
+                <div
+                  key={title}
+                  className={`flex items-center gap-4 ${i < events.length - 1 ? 'pb-4 mb-4 border-b border-line' : ''}`}
+                >
+                  <div className="bg-paper border border-line p-2.5 rounded-md">
+                    <Icon className="w-5 h-5 text-primary" />
                   </div>
-                  <div className="flex-1">
-                    <p className="text-slate-900 font-semibold text-sm">Devis #2024-042 généré</p>
-                    <p className="text-slate-500 text-xs">en 4 min 32s ✅</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 mb-4 pb-4 border-b border-slate-100">
-                  <div className="bg-blue-100 p-2 rounded-lg">
-                    <Mail className="w-5 h-5 text-blue-600" />
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-slate-900 font-semibold text-sm">Email envoyé automatiquement</p>
-                    <p className="text-slate-500 text-xs">à Mr Dupont · il y a 12s</p>
+                  <div>
+                    <p className="font-semibold text-sm text-primary">{title}</p>
+                    <p className={`text-xs ${strong ? 'text-accent font-bold' : 'text-slate-500'}`}>{detail}</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-3">
-                  <div className="bg-orange-100 p-2 rounded-lg">
-                    <Clock className="w-5 h-5 text-orange-600" />
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-slate-900 font-semibold text-sm">Cette semaine</p>
-                    <p className="text-orange-600 text-xs font-bold">+14h 38min récupérées</p>
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>

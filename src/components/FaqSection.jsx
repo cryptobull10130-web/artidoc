@@ -4,15 +4,15 @@ import { ChevronDown } from 'lucide-react'
 const faqs = [
   {
     q: 'Combien ça coûte concrètement ?',
-    a: "Le Pack Artisan Automatisé™ est à 1 500€ TTC en setup unique, sans abonnement caché. Tu deviens propriétaire de ton système. Maintenance optionnelle à 250€/mois si tu veux qu'on gère les évolutions à ta place.",
+    a: "Le Pack Artisan Automatisé™ coûte 1 500 € TTC, payés une seule fois, sans abonnement caché. Le système vous appartient. La maintenance est optionnelle, à 250 € par mois, si vous souhaitez que je gère les évolutions à votre place.",
   },
   {
-    q: 'Faut être bon en informatique pour utiliser ça ?',
-    a: "Si tu sais envoyer un email et utiliser WhatsApp, tu sais utiliser ArtiDoc Pro. Tout passe par des interfaces simples qu'on configure pour toi. Formation 1h incluse, et on est dispo si tu coinces.",
+    q: 'Faut-il être à l’aise avec l’informatique ?',
+    a: "Si vous savez envoyer un email et utiliser WhatsApp, vous saurez utiliser ArtiDoc Pro. Tout passe par des outils simples que je configure pour vous. Une heure de formation est incluse, et je reste joignable en cas de besoin.",
   },
   {
-    q: 'Et si l\'IA dit n\'importe quoi à mes clients ?',
-    a: "Le chatbot ne fait que qualifier les demandes (récupérer le besoin, le contact, l'urgence). C'est toujours toi qui valides chaque devis avant envoi. L'IA accélère ton travail, elle ne le remplace pas.",
+    q: 'Et si l’automatisation se trompe avec mes clients ?',
+    a: "Le système trie et qualifie les demandes (besoin, coordonnées, urgence). C’est toujours vous qui validez chaque devis avant son envoi. L’automatisation accélère votre travail, elle ne le remplace pas.",
   },
 ]
 
@@ -20,11 +20,12 @@ export default function FaqSection() {
   const [openIdx, setOpenIdx] = useState(null)
 
   return (
-    <section className="bg-white py-16 md:py-24">
+    <section className="bg-paper py-16 md:py-24 border-b border-line">
       <div className="container-page max-w-3xl">
-        <div className="text-center mb-12 fade-in-up">
+        <div className="mb-10 fade-in-up">
+          <p className="eyebrow mb-3">Questions fréquentes</p>
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
-            Les questions qu'on me pose le plus
+            Les questions qu’on me pose le plus
           </h2>
         </div>
 
@@ -32,11 +33,11 @@ export default function FaqSection() {
           {faqs.map((faq, idx) => (
             <div
               key={idx}
-              className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm fade-in-up"
+              className="bg-white border border-line rounded-lg overflow-hidden fade-in-up"
             >
               <button
                 onClick={() => setOpenIdx(openIdx === idx ? null : idx)}
-                className="w-full flex items-center justify-between p-5 text-left hover:bg-slate-50 transition-colors"
+                className="w-full flex items-center justify-between p-5 text-left hover:bg-paper transition-colors"
                 aria-expanded={openIdx === idx}
               >
                 <span className="text-lg font-semibold text-primary pr-4">{faq.q}</span>

@@ -7,14 +7,16 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        heading: ['"Plus Jakarta Sans"', 'sans-serif'],
-        body: ['Inter', 'sans-serif'],
+        heading: ['Archivo', 'sans-serif'],
+        body: ['"Public Sans"', 'sans-serif'],
       },
       colors: {
         primary: '#0F2942',
         'primary-alt': '#1B3A5C',
-        accent: '#F97316',
-        'accent-hover': '#EA580C',
+        accent: '#B4471A',
+        'accent-hover': '#963A14',
+        paper: '#F7F6F2',
+        line: '#E4E1D8',
       },
     },
   },

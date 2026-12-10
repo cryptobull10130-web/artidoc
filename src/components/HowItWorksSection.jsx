@@ -1,40 +1,39 @@
 const steps = [
   {
-    n: 1,
-    title: 'On échange 30 min',
-    description: 'On comprend ton métier, tes outils actuels, tes pain points. Tu repars avec un plan clair même si tu ne signes pas.',
+    n: '01',
+    title: 'Nous échangeons 30 minutes',
+    description: 'Votre métier, vos outils actuels, ce qui vous prend du temps. Vous repartez avec un plan clair, même sans signer.',
   },
   {
-    n: 2,
-    title: 'On installe ton système sur-mesure',
-    description: 'Chatbot site web + workflows IA + connexions Gmail/Drive/CRM. Configuré et testé en 5 jours.',
+    n: '02',
+    title: 'J’installe votre système sur mesure',
+    description: 'Formulaire, emails automatiques, devis, relances, connexion à votre Gmail et à vos tableaux. Configuré et testé en 5 jours.',
   },
   {
-    n: 3,
-    title: 'On te forme en 1h, tu utilises au quotidien',
-    description: 'Formation simple, support 30 jours inclus. Si ça plante, on intervient. Pas de jargon technique.',
+    n: '03',
+    title: 'Une heure de prise en main, puis vous l’utilisez',
+    description: 'Formation simple et support de 30 jours inclus. En cas de souci, j’interviens. Aucun jargon technique.',
   },
 ]
 
 export default function HowItWorksSection() {
   return (
-    <section id="how" className="bg-white py-16 md:py-24">
+    <section id="how" className="bg-white py-16 md:py-24 border-b border-line">
       <div className="container-page">
-        <div className="text-center mb-12 fade-in-up">
+        <div className="mb-12 max-w-2xl fade-in-up">
+          <p className="eyebrow mb-3">La méthode</p>
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
-            3 étapes, 7 jours, et c'est en place.
+            3 étapes, 7 jours, et c’est en place.
           </h2>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            Pas besoin d'être un geek. On installe, on forme, tu utilises.
+          <p className="text-lg text-slate-600">
+            Inutile d’être à l’aise avec l’informatique : j’installe, je vous forme, vous utilisez.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 relative">
-          {steps.map((step, idx) => (
-            <div key={idx} className="text-center fade-in-up relative">
-              <div className="bg-primary text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 shadow-lg">
-                {step.n}
-              </div>
+        <div className="grid md:grid-cols-3 gap-8">
+          {steps.map((step) => (
+            <div key={step.n} className="border-t-2 border-primary pt-6 fade-in-up">
+              <p className="font-heading text-4xl font-extrabold text-accent mb-3">{step.n}</p>
               <h3 className="text-xl font-bold text-primary mb-2">{step.title}</h3>
               <p className="text-slate-600 leading-relaxed">{step.description}</p>
             </div>

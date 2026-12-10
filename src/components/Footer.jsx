@@ -1,3 +1,5 @@
+import { Phone, Mail } from 'lucide-react'
+
 export default function Footer() {
   return (
     <footer className="bg-primary text-slate-300">
@@ -5,17 +7,17 @@ export default function Footer() {
         <div className="grid md:grid-cols-2 gap-8 items-center mb-8">
           <div>
             <h3 className="text-2xl font-bold text-white mb-2">ArtiDoc Pro</h3>
-            <p className="text-slate-400">Automatisation IA pour artisans BTP</p>
+            <p className="text-slate-400">Automatisation de l’administratif des artisans du BTP · entre Troyes et Auxerre</p>
           </div>
           <div className="md:text-right">
-            <p className="mb-2">
-              <span className="mr-2">📞</span>
+            <p className="mb-2 flex md:justify-end items-center gap-2">
+              <Phone className="w-4 h-4" />
               <a href="tel:0760217669" className="hover:text-white transition-colors">
                 07 60 21 76 69
               </a>
             </p>
-            <p>
-              <span className="mr-2">✉️</span>
+            <p className="flex md:justify-end items-center gap-2">
+              <Mail className="w-4 h-4" />
               <a href="mailto:c.iaboss41@gmail.com" className="hover:text-white transition-colors">
                 c.iaboss41@gmail.com
               </a>
@@ -51,8 +53,8 @@ export default function Footer() {
         </div>
 
         <p className="text-xs text-slate-500 mt-6 text-center">
-          <strong>🔒 Données privées.</strong> Traitement IA : OpenAI. Conservation : 24 mois.
-          <a href="/privacy" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors underline"> Lire la politique complète</a>.
+          <strong>Données privées.</strong> Vos informations servent uniquement à traiter votre demande. Conservation : 24 mois.
+          <a href="/privacy.html" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors underline"> Lire la politique complète</a>.
         </p>
       </div>
     </footer>

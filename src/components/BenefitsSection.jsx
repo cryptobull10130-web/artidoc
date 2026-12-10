@@ -3,47 +3,45 @@ import { Zap, Clock, Mail, TrendingUp } from 'lucide-react'
 const benefits = [
   {
     Icon: Zap,
-    title: 'Devis en 5 minutes au lieu de 45',
-    description: 'Notre IA analyse la demande client et génère un devis structuré, prêt à envoyer. Tu valides, tu signes.',
+    title: 'Un devis en 5 minutes au lieu de 45',
+    description: 'La demande du client est analysée et un devis structuré est préparé. Vous le relisez, vous validez.',
   },
   {
     Icon: Clock,
-    title: 'Réponse aux prospects en 2 minutes, 24h/24',
-    description: 'Un chatbot intelligent qualifie tes leads pendant que tu es sur chantier. Tu rappelles les chauds en priorité.',
+    title: 'Chaque demande reçoit une réponse immédiate',
+    description: 'Accusé de réception automatique, demandes urgentes signalées : vous rappelez les bons clients en priorité.',
   },
   {
     Icon: Mail,
-    title: 'Relances automatiques = +30% de signatures',
-    description: 'Plus aucun devis oublié dans une boîte mail. Relances programmées, taux de conversion qui grimpe.',
+    title: 'Des relances qui partent toutes seules',
+    description: 'Plus aucun devis oublié dans une boîte mail : les relances sont programmées et s’arrêtent dès que le client répond.',
   },
   {
     Icon: TrendingUp,
-    title: '15h/semaine récupérées dès le 1er mois',
-    description: 'Soit l\'équivalent de 2 chantiers supplémentaires par mois. Ou de tes soirées en famille.',
+    title: 'Du temps rendu dès le premier mois',
+    description: 'Des heures de bureau en moins chaque semaine, à consacrer à vos chantiers ou à vos proches.',
   },
 ]
 
 export default function BenefitsSection() {
   return (
-    <section className="bg-slate-50 py-16 md:py-24">
+    <section className="bg-paper py-16 md:py-24 border-b border-line">
       <div className="container-page">
-        <div className="text-center mb-12 fade-in-up">
+        <div className="mb-12 max-w-2xl fade-in-up">
+          <p className="eyebrow mb-3">Ce qui change</p>
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
-            Ce que change ArtiDoc Pro pour toi
+            Ce qu’ArtiDoc Pro change pour vous
           </h2>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            Des résultats concrets, mesurés chez nos premiers clients artisans.
+          <p className="text-lg text-slate-600">
+            Des automatisations simples, installées et suivies par un interlocuteur proche de chez vous.
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
-          {benefits.map(({ Icon, title, description }, idx) => (
-            <div
-              key={idx}
-              className="bg-white rounded-xl p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all fade-in-up"
-            >
-              <div className="bg-primary/10 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
-                <Icon className="w-6 h-6 text-primary" />
+          {benefits.map(({ Icon, title, description }) => (
+            <div key={title} className="bg-white border border-line rounded-lg p-7 fade-in-up">
+              <div className="w-11 h-11 rounded-md bg-primary flex items-center justify-center mb-5">
+                <Icon className="w-5 h-5 text-white" strokeWidth={1.75} />
               </div>
               <h3 className="text-xl font-bold text-primary mb-2">{title}</h3>
               <p className="text-slate-600 leading-relaxed">{description}</p>

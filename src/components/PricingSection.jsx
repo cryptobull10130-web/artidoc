@@ -58,8 +58,9 @@ export default function PricingSection() {
 
         <div className="border border-accent bg-white px-5 py-4 mb-8 rounded-md fade-in-up">
           <p className="text-primary">
-            <span className="font-bold text-accent">Tarif fondateur :</span> les 5 premiers artisans
-            du secteur Troyes – Auxerre bénéficient d’un prix réduit, garanti tant qu’ils restent abonnés.
+            <span className="font-bold text-accent">Offre fondateur :</span> pour les 5 premiers artisans
+            du secteur Troyes – Auxerre, le premier mois est offert et le prix réduit est garanti tant
+            qu’ils restent abonnés.
           </p>
         </div>
 

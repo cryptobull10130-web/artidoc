@@ -29,8 +29,8 @@ const plans = [
   },
   {
     name: 'Complet',
-    price: 149,
-    regular: 199,
+    price: 199,
+    regular: 249,
     pitch: 'Plus d’avis Google, plus de clients.',
     features: [
       'Tout Pro',

@@ -4,7 +4,7 @@ import { ChevronDown } from 'lucide-react'
 const faqs = [
   {
     q: 'Combien ça coûte concrètement ?',
-    a: "De 39 à 99 € HT par mois selon la formule, installation offerte et sans engagement : vous pouvez arrêter chaque mois. Le premier mois est offert aux 5 premiers artisans du secteur. Pour un besoin sur mesure, je vous propose un forfait sur devis.",
+    a: "De 49 à 149 € HT par mois selon la formule pour les 5 premiers artisans du secteur (tarif fondateur, garanti tant que vous restez abonné), puis de 69 à 199 € HT. Installation offerte et sans engagement : vous pouvez arrêter chaque mois. Pour un besoin sur mesure, je vous propose un forfait sur devis.",
   },
   {
     q: 'Que se passe-t-il si j’arrête ?',

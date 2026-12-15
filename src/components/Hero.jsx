@@ -72,7 +72,7 @@ export default function Hero() {
             </div>
 
             <p className="text-sm text-slate-600">
-              À partir de 39 € HT/mois · Installation offerte · Sans engagement
+              À partir de 49 € HT/mois · Installation offerte · Sans engagement
             </p>
           </div>
 

@@ -3,7 +3,8 @@ import { Check } from 'lucide-react'
 const plans = [
   {
     name: 'Essentiel',
-    price: 39,
+    price: 49,
+    regular: 69,
     pitch: 'Ne plus perdre une seule demande de devis.',
     features: [
       'Formulaire de demande de devis en ligne',
@@ -15,7 +16,8 @@ const plans = [
   },
   {
     name: 'Pro',
-    price: 69,
+    price: 89,
+    regular: 119,
     featured: true,
     pitch: 'Des devis qui partent et se relancent tout seuls.',
     features: [
@@ -27,7 +29,8 @@ const plans = [
   },
   {
     name: 'Complet',
-    price: 99,
+    price: 149,
+    regular: 199,
     pitch: 'Plus d’avis Google, plus de clients.',
     features: [
       'Tout Pro',
@@ -55,8 +58,8 @@ export default function PricingSection() {
 
         <div className="border border-accent bg-white px-5 py-4 mb-8 rounded-md fade-in-up">
           <p className="text-primary">
-            <span className="font-bold text-accent">Offre de lancement :</span> le premier mois
-            est offert aux 5 premiers artisans du secteur Troyes – Auxerre.
+            <span className="font-bold text-accent">Tarif fondateur :</span> les 5 premiers artisans
+            du secteur Troyes – Auxerre bénéficient d’un prix réduit, garanti tant qu’ils restent abonnés.
           </p>
         </div>
 
@@ -75,10 +78,18 @@ export default function PricingSection() {
               )}
               <h3 className="text-xl font-bold text-primary mb-1">{plan.name}</h3>
               <p className="text-slate-600 text-sm mb-5 min-h-[2.5rem]">{plan.pitch}</p>
-              <p className="mb-6">
-                <span className="font-heading text-5xl font-extrabold text-primary">{plan.price} €</span>
-                <span className="text-slate-600"> HT / mois</span>
-              </p>
+              <div className="mb-6">
+                <p className="text-sm text-slate-500 mb-1">
+                  Tarif standard <span className="line-through">{plan.regular} €</span>
+                </p>
+                <p>
+                  <span className="font-heading text-5xl font-extrabold text-primary">{plan.price} €</span>
+                  <span className="text-slate-600"> HT / mois</span>
+                </p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-accent mt-2">
+                  Tarif fondateur · 5 premiers artisans
+                </p>
+              </div>
               <ul className="space-y-3 mb-8 flex-1">
                 {plan.features.map((f) => (
                   <li key={f} className="flex gap-3 text-slate-700">

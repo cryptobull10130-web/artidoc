@@ -7,7 +7,7 @@ export default function Footer() {
         <div className="grid md:grid-cols-2 gap-8 items-center mb-8">
           <div>
             <h3 className="text-2xl font-bold text-white mb-2">ArtiDoc Pro</h3>
-            <p className="text-slate-400">Automatisation de l’administratif des artisans du BTP · entre Troyes et Auxerre</p>
+            <p className="text-slate-400">Automatisation de l’administratif des artisans du BTP · partout en France en visio · sur place entre Troyes et Auxerre</p>
           </div>
           <div className="md:text-right">
             <p className="mb-2 flex md:justify-end items-center gap-2">

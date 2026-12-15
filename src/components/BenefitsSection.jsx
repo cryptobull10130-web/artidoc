@@ -33,7 +33,7 @@ export default function BenefitsSection() {
             Ce qu’ArtiDoc Pro change pour vous
           </h2>
           <p className="text-lg text-slate-600">
-            Des automatisations simples, installées et suivies par un interlocuteur proche de chez vous.
+            Des automatisations simples, installées et suivies par un interlocuteur unique : en visio partout en France, ou sur place entre Troyes et Auxerre.
           </p>
         </div>
 

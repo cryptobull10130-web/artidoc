@@ -2,7 +2,7 @@ const steps = [
   {
     n: '01',
     title: 'Nous échangeons 30 minutes',
-    description: 'Votre métier, vos outils actuels, ce qui vous prend du temps. Vous repartez avec un plan clair, même sans signer.',
+    description: 'En visio ou sur place. Votre métier, vos outils actuels, ce qui vous prend du temps. Vous repartez avec un plan clair, même sans signer.',
   },
   {
     n: '02',

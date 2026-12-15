@@ -7,6 +7,10 @@ const faqs = [
     a: "De 49 à 199 € HT par mois selon la formule pour les 5 premiers artisans du secteur (tarif fondateur, garanti tant que vous restez abonné), puis de 69 à 249 € HT. Le premier mois est offert aux 5 premiers. Installation offerte et sans engagement : vous pouvez arrêter chaque mois. Pour un besoin sur mesure, je vous propose un forfait sur devis.",
   },
   {
+    q: 'Vous intervenez aussi loin de Troyes et d’Auxerre ?',
+    a: "Oui, partout en France. Tout se fait en visio : un appel de 30 minutes, pendant lequel vous connectez vous-même votre compte Google, puis je configure et teste votre système à distance. Entre Troyes et Auxerre, je peux aussi venir sur place.",
+  },
+  {
     q: 'Que se passe-t-il si j’arrête ?',
     a: "Vous gardez tout : vos demandes et vos devis restent dans votre propre Google Sheet, Gmail et Google Drive. Je désactive simplement les automatisations.",
   },

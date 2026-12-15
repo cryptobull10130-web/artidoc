@@ -46,7 +46,7 @@ export default function Hero() {
       <div className="container-page py-16 md:py-24 lg:py-28 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
-            <p className="eyebrow mb-5">Artisans du BTP · entre Troyes et Auxerre</p>
+            <p className="eyebrow mb-5">Artisans du BTP · partout en France, en visio ou sur place</p>
             <h1 className="text-4xl md:text-5xl lg:text-[3.6rem] font-extrabold leading-[1.05] mb-6">
               Récupérez 15 heures par semaine
               <br />

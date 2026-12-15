@@ -5,7 +5,7 @@ function HousePlan() {
   const p = { pathLength: 1, fill: 'none', stroke: '#0F2942', strokeLinecap: 'round', strokeLinejoin: 'round' }
   return (
     <svg
-      className="plan-draw absolute right-[-35%] top-6 w-[480px] opacity-[0.12] md:right-[-6%] md:top-1/2 md:-translate-y-1/2 md:w-[760px] md:opacity-20 max-w-none"
+      className="plan-draw absolute right-[-150px] top-[230px] w-[560px] rotate-90 opacity-[0.12] md:rotate-0 md:right-[-6%] md:top-1/2 md:-translate-y-1/2 md:w-[760px] md:opacity-20 max-w-none"
       viewBox="0 0 600 420"
       aria-hidden="true"
     >

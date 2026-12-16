@@ -94,7 +94,7 @@ export default function ContactForm() {
               dans les 2 minutes, et un appel sous 2 h ouvrées (du lundi au vendredi, 8 h – 19 h).
             </p>
             <p className="text-slate-600 leading-relaxed mb-6">
-              En attendant, vous pouvez suivre ArtiDoc Pro sur LinkedIn pour découvrir les
+              En attendant, vous pouvez suivre Artomatic sur LinkedIn pour découvrir les
               automatisations déployées chez d’autres artisans.
             </p>
             <a

@@ -1,5 +1,5 @@
-# robots.txt - ArtiDoc Pro
-# https://artidocpro.fr
+# robots.txt - Artomatic
+# https://artomatic.fr
 
 User-agent: *
 Allow: /
@@ -9,4 +9,4 @@ Disallow: /_next/
 Disallow: /api/
 
 # Sitemap
-Sitemap: https://artidocpro.fr/sitemap.xml
+Sitemap: https://artomatic.fr/sitemap.xml

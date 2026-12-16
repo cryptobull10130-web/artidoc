@@ -30,7 +30,7 @@ export default function BenefitsSection() {
         <div className="mb-12 max-w-2xl fade-in-up">
           <p className="eyebrow mb-3">Ce qui change</p>
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
-            Ce qu’ArtiDoc Pro change pour vous
+            Ce qu’Artomatic change pour vous
           </h2>
           <p className="text-lg text-slate-600">
             Des automatisations simples, installées et suivies par un interlocuteur unique : en visio partout en France, ou sur place entre Troyes et Auxerre.

@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="container-page py-12">
         <div className="grid md:grid-cols-2 gap-8 items-center mb-8">
           <div>
-            <h3 className="text-2xl font-bold text-white mb-2">ArtiDoc Pro</h3>
+            <h3 className="text-2xl font-bold text-white mb-2">Artomatic</h3>
             <p className="text-slate-400">Automatisation de l’administratif des artisans du BTP · partout en France en visio · sur place entre Troyes et Auxerre</p>
           </div>
           <div className="md:text-right">
@@ -48,7 +48,7 @@ export default function Footer() {
             </a>
           </div>
           <p className="text-sm text-slate-400">
-            © 2026 ArtiDoc Pro — Tous droits réservés
+            © 2026 Artomatic — Tous droits réservés
           </p>
         </div>
 

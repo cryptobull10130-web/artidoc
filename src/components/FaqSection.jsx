@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     q: 'Faut-il être à l’aise avec l’informatique ?',
-    a: "Si vous savez envoyer un email et utiliser WhatsApp, vous saurez utiliser ArtiDoc Pro. Tout passe par des outils simples que je configure pour vous. Une heure de formation est incluse, et je reste joignable en cas de besoin.",
+    a: "Si vous savez envoyer un email et utiliser WhatsApp, vous saurez utiliser Artomatic. Tout passe par des outils simples que je configure pour vous. Une heure de formation est incluse, et je reste joignable en cas de besoin.",
   },
   {
     q: 'Et si l’automatisation se trompe avec mes clients ?',

@@ -4,7 +4,7 @@ import { ChevronDown } from 'lucide-react'
 const faqs = [
   {
     q: 'Combien ça coûte concrètement ?',
-    a: "De 49 à 199 € HT par mois selon la formule pour les 5 premiers artisans du secteur (tarif fondateur, garanti tant que vous restez abonné), puis de 69 à 249 € HT. Le premier mois est offert aux 5 premiers. Installation offerte et sans engagement : vous pouvez arrêter chaque mois. Pour un besoin sur mesure, je vous propose un forfait sur devis.",
+    a: "De 49 à 199 € HT par mois selon la formule pour les 5 premiers artisans, partout en France (tarif fondateur, garanti tant que vous restez abonné), puis de 69 à 249 € HT. Le premier mois est offert aux 5 premiers. Installation offerte et sans engagement : vous pouvez arrêter chaque mois. Pour un besoin sur mesure, je vous propose un forfait sur devis.",
   },
   {
     q: 'Vous intervenez aussi loin de Troyes et d’Auxerre ?',

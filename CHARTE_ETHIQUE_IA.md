@@ -1,15 +1,15 @@
-# 🤖 Charte Éthique IA — ArtiDoc Pro
+# 🤖 Charte Éthique IA — Artomatic
 
 **Version :** 1.0  
 **Date de mise en application :** 2026-05-04  
-**Responsable :** Arnaud Turquin (ArtiDoc Pro)  
+**Responsable :** Arnaud Turquin (Artomatic)  
 **Dernière révision :** 2026-05-04
 
 ---
 
 ## 📋 PRÉAMBULE
 
-ArtiDoc Pro s'engage à déployer l'IA de manière **responsable, transparente et sécurisée**. Cette charte encadre l'usage de l'intelligence artificielle dans nos workflows d'automatisation (génération devis, contrats, emails) afin de protéger nos clients artisans et leurs données. Elle s'applique à l'équipe (actuellement : Arnaud), à nos partenaires techniques (OpenAI, N8N, Genspark) et à tous les tiers impliqués. Notre engagement s'inscrit dans le cadre du **RGPD (conformité données)**, de l'**AI Act français** (transparence IA) et des standards d'éthique IA reconnus internationalement. Cette charte sera révisée **annuellement** ou en cas de changement significatif dans nos pratiques IA.
+Artomatic s'engage à déployer l'IA de manière **responsable, transparente et sécurisée**. Cette charte encadre l'usage de l'intelligence artificielle dans nos workflows d'automatisation (génération devis, contrats, emails) afin de protéger nos clients artisans et leurs données. Elle s'applique à l'équipe (actuellement : Arnaud), à nos partenaires techniques (OpenAI, N8N, Genspark) et à tous les tiers impliqués. Notre engagement s'inscrit dans le cadre du **RGPD (conformité données)**, de l'**AI Act français** (transparence IA) et des standards d'éthique IA reconnus internationalement. Cette charte sera révisée **annuellement** ou en cas de changement significatif dans nos pratiques IA.
 
 ---
 
@@ -20,7 +20,7 @@ ArtiDoc Pro s'engage à déployer l'IA de manière **responsable, transparente e
 **Engagement :**  
 Nous informons clairement nos clients que l'IA (OpenAI GPT-4o-mini) assiste dans la génération de contenu (devis, contrats, emails de prospection). Chaque document généré automatiquement porte une mention explicite. L'utilisateur conserve une **compréhension complète** du flux : formulaire → traitement IA → document → révision humaine → envoi.
 
-**Cas d'usage ArtiDoc :**  
+**Cas d'usage Artomatic :**  
 - ✅ Mention obligatoire sur le dashboard : "📋 Devis généré par IA — Validé manuellement"
 - ✅ Footer des emails générés : "Email rédigé avec assistance IA pour gagner du temps"
 - ✅ Contrats : watermark léger "Contrat assisté par IA, validé légalement"
@@ -36,7 +36,7 @@ L'IA ne doit **jamais** envoyer de contenu au prospect sans que l'artisan l'ait 
 **Engagement :**  
 Nous collectons le **minimum de données** nécessaire (nom, email, téléphone, secteur, détails projet). Les données de nos clients artisans et de leurs prospects sont traitées selon le RGPD : consentement, droit d'accès, droit à l'oubli, conservation limitée à 24 mois. Les données envoyées à OpenAI pour la génération (prénom, secteur, détails projet) ne sont **jamais** conservées chez OpenAI (API mode, pas d'entraînement modèle).
 
-**Cas d'usage ArtiDoc :**  
+**Cas d'usage Artomatic :**  
 - ✅ Google Sheets : accès restreint (Arnaud uniquement), suppression auto après 24 mois
 - ✅ OpenAI API : données en transit < 2 secondes, pas de stockage persistant
 - ✅ Gmail/Vercel : HTTPS, chiffrement en transit, politiques de confidentialité signées
@@ -53,7 +53,7 @@ Jamais de vente ou cession de données. Jamais d'entraînement propriétaire sur
 **Engagement :**  
 Nous reconnaissons que l'IA peut **"halluciner"** : générer du texte plausible mais factuellement faux. Nous mettons en place une supervision humaine systématique. Chaque devis/contrat généré par IA est **obligatoirement revu** par Arnaud avant envoi au prospect. Les erreurs détectées (montants incorrects, clauses mal générées, données contradictoires) sont corrigées manuellement et documentées pour améliorer les prompts.
 
-**Cas d'usage ArtiDoc :**  
+**Cas d'usage Artomatic :**  
 - ✅ Workflow obligatoire : Formulaire → IA → **Révision Arnaud (30 min)** → Envoi
 - ✅ Vérifications critiques : montants, SIRET, coordonnées bancaires, clauses légales
 - ✅ Log des corrections : feuille "Erreurs IA détectées" pour itération continue
@@ -70,7 +70,7 @@ L'IA n'a **jamais** d'autonomie complète. Pas de signature automatique, pas d'e
 **Engagement :**  
 L'IA ne doit pas générer de contenu discriminatoire ou biaisé (genre, secteur BTP, région, taille entreprise). Nous testons régulièrement pour détecter les biais : un devis pour une "maçonne femme" vs "maçon homme" doit être identique. Les prix, délais, termes doivent être **identiques** quel que soit le profil du prospect.
 
-**Cas d'usage ArtiDoc :**  
+**Cas d'usage Artomatic :**  
 - ✅ Test mensuel : générer 10 devis avec profils variés (femmes/hommes, secteurs mélangés, tailles variées, régions différentes)
 - ✅ Détection de bias : comparer les montants, la tonalité, la longueur des contrats
 - ✅ Correction : si un biais détecté, amélioration des prompts et re-test
@@ -87,7 +87,7 @@ Si un biais sérieux détecté, **pause immédiate** de la génération jusqu'à
 **Engagement :**  
 L'IA est un **outil d'assistance**, jamais un remplacement. Arnaud conserve le contrôle final sur chaque décision (signature, envoi, modalités paiement, termes légaux). Les workflows offrent toujours une **étape de révision manuelle** avant action. L'IA peut être débranché instantanément en cas de dysfonctionnement. Les clients artisans gardent aussi le contrôle : ils peuvent modifier devis/contrats, ajouter leurs termes propres, refuser la génération IA.
 
-**Cas d'usage ArtiDoc :**  
+**Cas d'usage Artomatic :**  
 - ✅ Dashboard : bouton "Valider et envoyer" obligatoire (pas d'auto-envoi)
 - ✅ Audit trail : log de chaque action (génération → révision → envoi) traçable
 - ✅ Rollback : possibilité de "régénérer" ou "éditer manuellement" chaque document
@@ -101,11 +101,11 @@ Jamais d'action automatique sans approbation explicite de l'humain (signature, p
 
 ## ✍️ ENGAGEMENT
 
-**Je m'engage personnellement** à respecter cette charte dans le développement et le déploiement d'ArtiDoc Pro.
+**Je m'engage personnellement** à respecter cette charte dans le développement et le déploiement d'Artomatic.
 
 **Signature morale :**  
 Arnaud Turquin  
-Fondateur, ArtiDoc Pro — Automatisation IA pour artisans BTP  
+Fondateur, Artomatic — Automatisation IA pour artisans BTP  
 ✉️ c.iaboss41@gmail.com  
 📞 07 60 21 76 69
 

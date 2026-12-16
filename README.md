@@ -1,6 +1,6 @@
-# ArtiDoc Pro — Landing Page
+# Artomatic — Landing Page
 
-Landing page de capture de leads pour ArtiDoc Pro, solution d'automatisation IA pour artisans BTP.
+Landing page de capture de leads pour Artomatic, solution d'automatisation IA pour artisans BTP.
 
 ## 🚀 Stack
 
@@ -55,4 +55,4 @@ Le formulaire envoie un POST JSON avec ces champs :
 
 ## 📜 Licence
 
-Propriétaire — © 2026 ArtiDoc Pro
+Propriétaire — © 2026 Artomatic

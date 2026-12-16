@@ -1,8 +1,8 @@
-# 📋 CHECKLIST CONFORMITÉ RGPD × IA — ArtiDoc Pro
+# 📋 CHECKLIST CONFORMITÉ RGPD × IA — Artomatic
 
 **Version:** 1.0  
 **Date:** 2026-05-04  
-**Projet:** ArtiDoc Pro — Automatisation IA pour artisans BTP  
+**Projet:** Artomatic — Automatisation IA pour artisans BTP  
 **Responsable:** Arnaud Turquin (cryptobull10130@gmail.com)
 
 ---
@@ -216,7 +216,7 @@ Le workflow n8n utilise l'IA (OpenAI) mais :
   ✅ 🔒 Tes données restent privées. Aucun spam, jamais.
   
   En soumettant ce formulaire, vous consentez au traitement de vos 
-  données personnelles par ArtiDoc Pro pour vous contacter sous 2h 
+  données personnelles par Artomatic pour vous contacter sous 2h 
   et vous proposer une démo. Vos données sont traitées par IA 
   (OpenAI) pour générer une réponse personnalisée.
   
@@ -233,7 +233,7 @@ Le workflow n8n utilise l'IA (OpenAI) mais :
   **Données collectées :** Prénom, nom, email, téléphone, métier, 
   localisation, message.
   
-  **Finalité :** Vous contacter pour proposer une démo ArtiDoc Pro.
+  **Finalité :** Vous contacter pour proposer une démo Artomatic.
   
   **Base légale :** Votre consentement (formulaire).
   
@@ -311,7 +311,7 @@ return leadDate < expireDate; // TRUE = à supprimer
 **Document à créer : `AIPD_OpenAI_ArtiDoc.md`**
 
 ```markdown
-# ANALYSE D'IMPACT (AIPD) — OpenAI API × ArtiDoc Pro
+# ANALYSE D'IMPACT (AIPD) — OpenAI API × Artomatic
 
 ## 1. Description du traitement IA
 
@@ -420,7 +420,7 @@ Créer un registre centralisé :
 
 | Aspect | Détail |
 |--------|--------|
-| Activité | Prospection commerciale (démo ArtiDoc Pro) |
+| Activité | Prospection commerciale (démo Artomatic) |
 | Responsable | Arnaud Turquin |
 | Catégories de données | Identité, contact, localisation, message |
 | Catégories de personnes | Prospects (artisans BTP) |

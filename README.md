@@ -1,58 +1,16 @@
-# Artomatic — Landing Page
+# artomatic.fr — Digital Business / Artomatic
 
-Landing page de capture de leads pour Artomatic, solution d'automatisation IA pour artisans BTP.
+Page d'accueil statique (un seul `index.html`), construite avec Vite et déployée sur Vercel.
 
-## 🚀 Stack
-
-- **Vite** + **React 18**
-- **Tailwind CSS**
-- **Lucide React** (icônes)
-- Deploy : **Vercel**
-
-## 🎯 Fonctionnalités
-
-- 7 sections : Hero, Problème, Bénéfices, Comment ça marche, Formulaire, FAQ, Footer
-- Formulaire avec validation côté client + honeypot anti-bot
-- POST des leads vers webhook N8N (`https://n8n-formation.isao.io/webhook/artidoc-lead`)
-- 100% responsive (mobile-first)
-- Animations subtiles au scroll (Intersection Observer)
-
-## 🛠️ Développement
+- `index.html` : page complète (styles et scripts inclus, aucune ressource tierce)
+- `public/` : polices, vidéo de démo, image de partage, `privacy.html`, `ethics.html`, sitemap
+- Formulaire : POST JSON vers `https://ciaboss.app.n8n.cloud/webhook/artidoc-lead`
+  (`prenom, nom, email, telephone, secteur, code_postal, ville, message, website, acceptedTerms`).
+  Une demande de PME part avec `secteur: "autre"` et un message préfixé `[PME, Bureau Pilote]`.
+  `website` est le champ piège anti-robot. Si l'envoi échoue, le visiteur récupère son message prêt à envoyer.
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:5173
+npm run build    # dist/
 ```
-
-L'app tourne sur `http://localhost:5173`.
-
-## 📦 Build production
-
-```bash
-npm run build
-npm run preview
-```
-
-Le build est généré dans `dist/`.
-
-## 🔌 Webhook N8N
-
-Le formulaire envoie un POST JSON avec ces champs :
-
-| Champ | Type | Requis |
-|-------|------|--------|
-| `prenom` | string | ✅ |
-| `nom` | string | ✅ |
-| `email` | string | ✅ |
-| `telephone` | string | optionnel |
-| `secteur` | enum (`plombier`, `electricien`, `macon`, `renovation`, `autre`) | ✅ |
-| `code_postal` | string (5 chiffres) | optionnel |
-| `ville` | string | optionnel |
-| `message` | string (min 10 chars) | ✅ |
-| `website` | string (honeypot, doit rester vide) | ❌ |
-
-⚠️ Côté N8N : penser à autoriser le domaine de la LP dans **Webhook → Options → Allowed Origins (CORS)**.
-
-## 📜 Licence
-
-Propriétaire — © 2026 Artomatic

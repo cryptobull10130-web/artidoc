@@ -6,12 +6,10 @@
   <title>Charte d'engagement - Artomatic</title>
   <meta name="description" content="Les engagements d'Artomatic envers les artisans du BTP et leurs clients : transparence, contrôle par l'artisan, données protégées en Europe." />
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <style>
+    @font-face{font-family:"Public Sans";src:url(/fonts/public-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+    @font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+    h1,h2,h3,h4{font-family:Archivo,sans-serif;letter-spacing:-.02em;line-height:1.15}
     * {
       margin: 0;
       padding: 0;
@@ -19,14 +17,14 @@
     }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background: #f8fafc;
+      font-family: "Public Sans", sans-serif;
+      background: #f7f6f2;
       color: #334155;
       line-height: 1.6;
     }
 
     header {
-      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      background: #0f2942;
       color: white;
       padding: 3rem 1rem;
       text-align: center;
@@ -56,13 +54,13 @@
       border: 1px solid #cbd5e1;
       border-radius: 0.5rem;
       text-decoration: none;
-      color: #0f766e;
+      color: #0f2942;
       font-weight: 500;
       transition: all 0.3s;
     }
 
     .back-link:hover {
-      background: #0f766e;
+      background: #0f2942;
       color: white;
     }
 
@@ -75,10 +73,10 @@
     }
 
     h2 {
-      color: #0f766e;
+      color: #0f2942;
       font-size: 1.8rem;
       margin: 2rem 0 1rem 0;
-      border-bottom: 3px solid #a7f3d0;
+      border-bottom: 3px solid #e3e2dc;
       padding-bottom: 0.5rem;
     }
 
@@ -89,7 +87,7 @@
     }
 
     h4 {
-      color: #0f766e;
+      color: #0f2942;
       font-size: 1.1rem;
       margin: 1rem 0 0.5rem 0;
       font-weight: 600;
@@ -109,11 +107,11 @@
     }
 
     strong {
-      color: #0f766e;
+      color: #0f2942;
     }
 
     a {
-      color: #0f766e;
+      color: #0f2942;
       text-decoration: none;
       font-weight: 500;
     }
@@ -123,8 +121,8 @@
     }
 
     .principle {
-      background: #f0fdfa;
-      border-left: 5px solid #0f766e;
+      background: #f4f4f1;
+      border-left: 5px solid #0f2942;
       padding: 1.5rem;
       margin: 1.5rem 0;
       border-radius: 0.25rem;
@@ -132,7 +130,7 @@
 
     .principle h4 {
       margin-top: 0;
-      color: #0f766e;
+      color: #0f2942;
     }
 
     .metric-table {
@@ -150,13 +148,13 @@
     }
 
     .metric-table th {
-      background: #f0fdfa;
+      background: #f4f4f1;
       font-weight: 600;
-      color: #0f766e;
+      color: #0f2942;
     }
 
     .metric-table tr:hover {
-      background: #f8fafc;
+      background: #f7f6f2;
     }
 
     .highlight {
@@ -188,16 +186,16 @@
     }
 
     .button.primary {
-      background: #0f766e;
+      background: #0f2942;
       color: white;
     }
 
     .button.primary:hover {
-      background: #115e59;
+      background: #1c4568;
     }
 
     footer {
-      background: #0f766e;
+      background: #0f2942;
       color: white;
       text-align: center;
       padding: 2rem;
@@ -209,7 +207,7 @@
     }
 
     footer a {
-      color: #a7f3d0;
+      color: #e3e2dc;
     }
 
     .principle-list {
@@ -219,7 +217,7 @@
     }
 
     .engagement-box {
-      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      background: #0f2942;
       color: white;
       padding: 2rem;
       border-radius: 1rem;
@@ -238,7 +236,7 @@
     }
 
     .procedure-steps {
-      background: #f0fdfa;
+      background: #f4f4f1;
       padding: 1.5rem;
       border-radius: 0.5rem;
       margin: 1rem 0;
@@ -249,7 +247,7 @@
       background: white;
       padding: 0.25rem 0.5rem;
       border-radius: 0.25rem;
-      color: #0f766e;
+      color: #0f2942;
       font-weight: 600;
     }
   </style>
@@ -271,9 +269,10 @@
         Cette charte décrit nos engagements envers les artisans qui nous font confiance et envers leurs propres clients.
       </p>
       <div class="highlight">
-        <strong>Pas d'intelligence artificielle.</strong> Nos automatisations reposent sur des règles fixes,
-        décidées avec l'artisan (mots-clés d'urgence, délais de relance, modèles d'emails). Aucune donnée n'est
-        transmise à un service d'intelligence artificielle.
+        <strong>Une intelligence artificielle limitée à la rédaction.</strong> Les délais, les alertes et les envois suivent des
+        règles fixes, décidées avec l'artisan. Une intelligence artificielle peut aider à rédiger le texte de certains emails
+        automatiques. Elle ne reçoit que le métier, le type de travaux et l'urgence : jamais le nom, les coordonnées, les
+        montants ni le message du client. Elle ne prend aucune décision.
       </div>
     </div>
 

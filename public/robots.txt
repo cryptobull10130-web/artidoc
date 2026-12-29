@@ -4,7 +4,7 @@
 User-agent: *
 Allow: /
 
-# Empêche l'indexation des URLs techniques Vercel
+# Empêche l'indexation des URLs techniques
 Disallow: /_next/
 Disallow: /api/
 

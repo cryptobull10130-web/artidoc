@@ -213,7 +213,7 @@ h2{font-size:clamp(34px,5vw,60px)}h3{font-size:clamp(25px,2.8vw,36px);line-heigh
 @media(max-width:900px){.pl,.how{grid-template-columns:minmax(0,1fr)}.how{gap:24px}}
 </style>
 <section id="tarifs" class="band" style="padding-top:0"><div class="wrap"><h2>Un abonnement, zéro frais d’installation</h2><p class="lead">Sans engagement : vous arrêtez par simple email, à la fin du mois payé. Pour les 5 premiers artisans, le premier mois est offert et le prix réduit reste garanti tant que l’abonnement dure.</p>
-<div class="pl" id="pl"></div><p class="fine">Prix HT. TVA non applicable, art. 293 B du CGI. Besoin sur mesure : forfait sur devis. <a href="/cgv.html">Conditions générales d’abonnement</a></p>
+<div class="pl" id="pl"></div><p class="fine">Prix HT. TVA non applicable, art. 293 B du CGI. Besoin sur mesure : forfait sur devis. <a href="/cgv">Conditions générales d’abonnement</a></p>
 <div class="how"><div><h3>On échange 30 minutes</h3><p>En visio ou sur place. Vous repartez avec un plan clair, même sans signer.</p></div><div><h3>J’installe en 5 jours</h3><p>Formulaire, emails, devis et relances, reliés à votre Gmail et testés.</p></div><div><h3>Vous prenez en main</h3><p>Une heure de formation. Ensuite, le système est surveillé et j’interviens en cas de souci.</p></div></div>
 </div></section>
 
@@ -249,7 +249,7 @@ footer{border-top:1px solid var(--line);padding-block:44px}.row0{display:flex;fl
 <label for="f-offre">Votre métier<select id="f-offre"><option value="">Choisissez</option><option value="plombier">Plombier</option><option value="electricien">Électricien</option><option value="macon">Maçon</option><option value="renovation">Rénovation</option><option value="autre">Autre métier du BTP</option><option value="pme">PME (Bureau Pilote)</option></select></label>
 <label class="full" for="f-msg">Votre besoin (facultatif)<textarea id="f-msg" placeholder="Exemple : je relance mes devis le soir, quand j’y pense."></textarea></label>
 <div class="hp" aria-hidden="true"><label for="f-web">Site web<input id="f-web" name="website" tabindex="-1" autocomplete="off"></label></div>
-<label class="full cg" for="f-ok"><input type="checkbox" id="f-ok"><span>J’ai lu la <a href="/privacy.html" target="_blank" rel="noopener">politique de confidentialité</a> et j’accepte d’être recontacté.</span></label>
+<label class="full cg" for="f-ok"><input type="checkbox" id="f-ok"><span>J’ai lu la <a href="/privacy" target="_blank" rel="noopener">politique de confidentialité</a> et j’accepte d’être recontacté.</span></label>
 <div class="full" id="ts" style="display:block;min-height:65px"></div>
 <p class="full err" id="err" role="alert" hidden></p>
 <div class="full"><button class="btn" id="send">Envoyer ma demande</button><span class="small">Vos données servent à traiter votre demande et sont gardées 24 mois.</span></div>
@@ -266,7 +266,7 @@ footer{border-top:1px solid var(--line);padding-block:44px}.row0{display:flex;fl
 <details id="confidentialite"><summary>Politique de confidentialité</summary><div>
 <p>Ce site n’utilise ni cookie publicitaire, ni mesure d’audience. Le formulaire est protégé des robots par Cloudflare Turnstile, qui analyse des données techniques (adresse IP, navigateur). Les données du formulaire (nom, email, téléphone, métier, message) servent uniquement à vous répondre et à suivre votre demande. Responsable : Arnaud Turquin EI. Durée : 24 mois après le dernier échange.</p>
 <p>Elles passent par n8n (hébergé à Francfort) et Google (Gmail, Sheets). Vous pouvez demander l’accès, la correction ou l’effacement de vos données à c.iaboss41@gmail.com, ou saisir la CNIL.</p>
-<p><a href="/privacy.html">Lire la politique complète</a> et la <a href="/ethics.html">charte d’engagement</a></p></div></details>
+<p><a href="/privacy">Lire la politique complète</a> et la <a href="/ethics">charte d’engagement</a></p></div></details>
 </div></div></footer>
 <script>
 {
@@ -340,11 +340,13 @@ const j=document.createElement('script');j.id='ts-js';j.async=true;j.src='https:
 new IntersectionObserver(([e],o)=>{if(e.isIntersecting){tsLoad();o.disconnect()}},{rootMargin:'600px'}).observe($('form'));
 $('form').addEventListener('submit',async e=>{e.preventDefault();const bad=[],need=(k,ok,t)=>{$(k).classList.toggle('bad',!ok);$(k).setAttribute('aria-invalid',!ok);if(!ok)bad.push([k,t])};
 need('f-nom',val('f-nom'),'Indiquez votre nom.');need('f-mail',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('f-mail')),'Vérifiez votre email.');need('f-offre',val('f-offre'),'Choisissez votre métier.');need('f-ok',$('f-ok').checked,'Cochez la case de confidentialité.');
-if(!bad.length&&!tsTok&&!tsKo){tsLoad();$('err').hidden=false;$('err').textContent='Vérification anti-robot en cours. Patientez un instant ou cochez la case, puis renvoyez.';return}
+
 $('err').hidden=!bad.length;$('err').textContent=bad.map(b=>b[1]).join(' ');if(bad.length){$(bad[0][0]).focus();return}
+const b=$('send');if(b.disabled)return;if(!tsTok&&!tsKo){tsLoad();b.disabled=true;b.textContent='Vérification en cours';for(let i=0;i<40&&!tsTok&&!tsKo;i++)await new Promise(f=>setTimeout(f,200));b.disabled=false;b.textContent='Envoyer ma demande';
+if(!tsTok&&!tsKo){$('err').hidden=false;$('err').textContent='Cochez la case anti-robot, puis renvoyez.';return}}
 const [prenom,...rest]=val('f-nom').split(/\s+/),pme=val('f-offre')==='pme',msg=(pme?'[PME, Bureau Pilote] ':'')+(val('f-msg')||'Je souhaite une démonstration.');
 const data={prenom,nom:rest.join(' ')||'-',email:val('f-mail'),telephone:val('f-tel'),secteur:pme?'autre':val('f-offre'),code_postal:'',ville:'',message:msg,website:$('f-web').value,acceptedTerms:true,'cf-turnstile-response':tsTok};
-const b=$('send');b.disabled=true;b.textContent='Envoi en cours';let ok=false;if(tsTok)try{ok=(await fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})).ok}catch{}
+b.disabled=true;b.textContent='Envoi en cours';let ok=false;if(tsTok)try{ok=(await fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})).ok}catch{}
 tsTok='';if(tsId!==null)turnstile.reset(tsId);
 b.disabled=false;b.textContent='Envoyer ma demande';$('out').hidden=false;$('alt').style.display=ok?'none':'grid';
 $('outh').textContent=ok?'Demande bien reçue':'L’envoi n’est pas passé';$('outp').textContent=ok?'Un email de confirmation arrive dans quelques minutes, puis Arnaud vous rappelle sous 2 h ouvrées, du lundi au vendredi, 8 h à 19 h. Pas d’email ? Regardez vos courriers indésirables.':'Votre message est prêt ci-dessous. Envoyez-le à c.iaboss41@gmail.com ou appelez le 07 60 21 76 69.';

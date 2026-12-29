@@ -250,6 +250,7 @@ footer{border-top:1px solid var(--line);padding-block:44px}.row0{display:flex;fl
 <label class="full" for="f-msg">Votre besoin (facultatif)<textarea id="f-msg" placeholder="Exemple : je relance mes devis le soir, quand j’y pense."></textarea></label>
 <div class="hp" aria-hidden="true"><label for="f-web">Site web<input id="f-web" name="website" tabindex="-1" autocomplete="off"></label></div>
 <label class="full cg" for="f-ok"><input type="checkbox" id="f-ok"><span>J’ai lu la <a href="/privacy.html" target="_blank" rel="noopener">politique de confidentialité</a> et j’accepte d’être recontacté.</span></label>
+<div class="full" id="ts"></div>
 <p class="full err" id="err" role="alert" hidden></p>
 <div class="full"><button class="btn" id="send">Envoyer ma demande</button><span class="small">Vos données servent à traiter votre demande et sont gardées 24 mois.</span></div>
 <div class="out" id="out" hidden tabindex="-1"><h3 id="outh"></h3><p class="small" id="outp"></p><div id="alt" style="display:grid;gap:14px"><pre id="txt"></pre><div class="acts"><a class="btn" id="mail" href="#contact">Ouvrir ma messagerie</a><button type="button" class="btn q" id="copy">Copier le message</button></div></div></div>
@@ -263,7 +264,7 @@ footer{border-top:1px solid var(--line);padding-block:44px}.row0{display:flex;fl
 <p>Hébergement : Vercel Inc., 440 N Barranca Ave, Covina, CA 91723, États-Unis, vercel.com.</p>
 <p>Les textes et illustrations de ce site sont protégés par le droit d’auteur. Site soumis au droit français.</p></div></details>
 <details id="confidentialite"><summary>Politique de confidentialité</summary><div>
-<p>Ce site n’utilise ni cookie, ni mesure d’audience. Les données du formulaire (nom, email, téléphone, métier, message) servent uniquement à vous répondre et à suivre votre demande. Responsable : Arnaud Turquin EI. Durée : 24 mois après le dernier échange.</p>
+<p>Ce site n’utilise ni cookie publicitaire, ni mesure d’audience. Le formulaire est protégé des robots par Cloudflare Turnstile, qui analyse des données techniques (adresse IP, navigateur). Les données du formulaire (nom, email, téléphone, métier, message) servent uniquement à vous répondre et à suivre votre demande. Responsable : Arnaud Turquin EI. Durée : 24 mois après le dernier échange.</p>
 <p>Elles passent par n8n (hébergé à Francfort) et Google (Gmail, Sheets). Vous pouvez demander l’accès, la correction ou l’effacement de vos données à c.iaboss41@gmail.com, ou saisir la CNIL.</p>
 <p><a href="/privacy.html">Lire la politique complète</a> et la <a href="/ethics.html">charte d’engagement</a></p></div></details>
 </div></div></footer>
@@ -332,12 +333,19 @@ new ResizeObserver(()=>{size();draw(calm?1:s0?performance.now()-s0:0)}).observe(
 new IntersectionObserver(([e])=>{document.body.classList.toggle('night',e.isIntersecting);const r=e.isIntersecting&&!calm&&slow<=25;if(r&&!run){run=1;requestAnimationFrame(loop)}run=r?1:0},{rootMargin:'-70px 0px 0px'}).observe($('top'));
 if(matchMedia('(hover:hover)').matches&&!calm)$('top').addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;$('rot').style.setProperty('--mx',mx*2);$('rot').style.setProperty('--my',(e.clientY/innerHeight-.5)*2)})}
 const HOOK='https://ciaboss.app.n8n.cloud/webhook/artidoc-lead',val=k=>$(k).value.trim();
+/* Anti-robot Cloudflare Turnstile : chargé à l'approche du formulaire, jeton contrôlé côté n8n (action « contact ») */
+const TS_KEY='0x4AAAAAAHHxzZBbe_FCI2jw';let tsId=null,tsTok='',tsKo=false;
+const tsLoad=()=>{if($('ts-js'))return;window.tsReady=()=>{tsId=turnstile.render('#ts',{sitekey:TS_KEY,action:'contact',language:'fr',theme:'light',size:'flexible',callback:t=>{tsTok=t;tsKo=false},'expired-callback':()=>{tsTok=''},'error-callback':()=>{tsTok='';tsKo=true;return true}})};
+const j=document.createElement('script');j.id='ts-js';j.async=true;j.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsReady&render=explicit';j.onerror=()=>{tsKo=true};document.head.append(j)};
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){tsLoad();o.disconnect()}},{rootMargin:'600px'}).observe($('form'));
 $('form').addEventListener('submit',async e=>{e.preventDefault();const bad=[],need=(k,ok,t)=>{$(k).classList.toggle('bad',!ok);$(k).setAttribute('aria-invalid',!ok);if(!ok)bad.push([k,t])};
 need('f-nom',val('f-nom'),'Indiquez votre nom.');need('f-mail',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('f-mail')),'Vérifiez votre email.');need('f-offre',val('f-offre'),'Choisissez votre métier.');need('f-ok',$('f-ok').checked,'Cochez la case de confidentialité.');
+if(!bad.length&&!tsTok&&!tsKo){tsLoad();$('err').hidden=false;$('err').textContent='Vérification anti-robot en cours. Patientez un instant ou cochez la case, puis renvoyez.';return}
 $('err').hidden=!bad.length;$('err').textContent=bad.map(b=>b[1]).join(' ');if(bad.length){$(bad[0][0]).focus();return}
 const [prenom,...rest]=val('f-nom').split(/\s+/),pme=val('f-offre')==='pme',msg=(pme?'[PME, Bureau Pilote] ':'')+(val('f-msg')||'Je souhaite une démonstration.');
-const data={prenom,nom:rest.join(' ')||'-',email:val('f-mail'),telephone:val('f-tel'),secteur:pme?'autre':val('f-offre'),code_postal:'',ville:'',message:msg,website:$('f-web').value,acceptedTerms:true};
-const b=$('send');b.disabled=true;b.textContent='Envoi en cours';let ok=false;try{ok=(await fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})).ok}catch{}
+const data={prenom,nom:rest.join(' ')||'-',email:val('f-mail'),telephone:val('f-tel'),secteur:pme?'autre':val('f-offre'),code_postal:'',ville:'',message:msg,website:$('f-web').value,acceptedTerms:true,'cf-turnstile-response':tsTok};
+const b=$('send');b.disabled=true;b.textContent='Envoi en cours';let ok=false;if(tsTok)try{ok=(await fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})).ok}catch{}
+tsTok='';if(tsId!==null)turnstile.reset(tsId);
 b.disabled=false;b.textContent='Envoyer ma demande';$('out').hidden=false;$('alt').style.display=ok?'none':'grid';
 $('outh').textContent=ok?'Demande bien reçue':'L’envoi n’est pas passé';$('outp').textContent=ok?'Un email de confirmation arrive dans quelques minutes, puis Arnaud vous rappelle sous 2 h ouvrées, du lundi au vendredi, 8 h à 19 h. Pas d’email ? Regardez vos courriers indésirables.':'Votre message est prêt ci-dessous. Envoyez-le à c.iaboss41@gmail.com ou appelez le 07 60 21 76 69.';
 if(ok)$('form').reset();else{const t=['Bonjour,','',msg,'','Métier : '+$('f-offre').selectedOptions[0].text,'Email : '+data.email,...(data.telephone?['Téléphone : '+data.telephone]:[]),'',val('f-nom')].join('\n');$('txt').textContent=t;$('mail').href='mailto:c.iaboss41@gmail.com?subject='+encodeURIComponent('Demande via artomatic.fr')+'&body='+encodeURIComponent(t.replace(/\n/g,'\r\n'));$('copy').textContent='Copier le message'}$('out').focus()});

@@ -335,7 +335,7 @@ if(matchMedia('(hover:hover)').matches&&!calm)$('top').addEventListener('pointer
 const HOOK='https://ciaboss.app.n8n.cloud/webhook/artidoc-lead',val=k=>$(k).value.trim();
 /* Anti-robot Cloudflare Turnstile : chargé à l'approche du formulaire, jeton contrôlé côté n8n (action « contact ») */
 const TS_KEY='0x4AAAAAAHHxzZBbe_FCI2jw';let tsId=null,tsTok='',tsKo=false;
-const tsLoad=()=>{if($('ts-js'))return;window.tsReady=()=>{tsId=turnstile.render('#ts',{sitekey:TS_KEY,action:'contact',language:'fr',theme:'light',size:'flexible',callback:t=>{tsTok=t;tsKo=false},'expired-callback':()=>{tsTok=''},'error-callback':()=>{tsTok='';tsKo=true;return true}})};
+const tsLoad=()=>{if($('ts-js'))return;window.tsReady=()=>{tsId=turnstile.render('#ts',{sitekey:TS_KEY,action:'contact',language:'fr',theme:'auto',size:'flexible',callback:t=>{tsTok=t;tsKo=false},'expired-callback':()=>{tsTok=''},'error-callback':()=>{tsTok='';tsKo=true;return true}})};
 const j=document.createElement('script');j.id='ts-js';j.async=true;j.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsReady&render=explicit';j.onerror=()=>{tsKo=true};document.head.append(j)};
 new IntersectionObserver(([e],o)=>{if(e.isIntersecting){tsLoad();o.disconnect()}},{rootMargin:'600px'}).observe($('form'));
 $('form').addEventListener('submit',async e=>{e.preventDefault();const bad=[],need=(k,ok,t)=>{$(k).classList.toggle('bad',!ok);$(k).setAttribute('aria-invalid',!ok);if(!ok)bad.push([k,t])};
